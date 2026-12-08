@@ -22,14 +22,19 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Setup Gradle
+        uses: gradle/gradle-build-action@v3
+        with:
+          gradle-version: 8.7
+
       - name: Install Android SDK command line tools
         run: |
           mkdir -p /tmp/clt
           curl -sSL -o /tmp/clt.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
           unzip -q /tmp/clt.zip -d /tmp/clt
-          chmod +x /tmp/clt/cmdline-tools/latest/bin/*
+          chmod +x /tmp/clt/cmdline-tools/bin/*
           echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> $GITHUB_ENV
-          echo "/tmp/clt/cmdline-tools/latest/bin" >> $GITHUB_PATH
+          echo "/tmp/clt/cmdline-tools/bin" >> $GITHUB_PATH
 
       - name: Install Android SDK components
         run: |
@@ -37,7 +42,7 @@ jobs:
           sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
 
       - name: Build APK
-        run: ./gradlew assembleDebug
+        run: gradle assembleDebug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
