@@ -42,7 +42,7 @@ dependencies {
     implementation(libs.androidxLifecycleViewModelCompose)
     implementation(libs.androidxActivityCompose)
     implementation(libs.androidxNavigationCompose)
-    implementation(libs.androidxComposeBom)
+    implementation(platform(libs.androidxComposeBom))
     implementation(libs.androidxComposeUi)
     implementation(libs.androidxComposeUiGraphics)
     implementation(libs.androidxComposeUiToolingPreview)
