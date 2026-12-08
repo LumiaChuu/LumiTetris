@@ -11,15 +11,15 @@ interface AlarmScheduler {
 }
 
 class AlarmManagerScheduler(
-    context: Context,
+    private val context: Context,
 ) : AlarmScheduler {
     private val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
 
     override fun schedule(alarm: Alarms): Boolean = try {
         alarmManager.setExactAndAllowWhileIdle(
-            alarm.id,
-            pendingIntent(alarm.id),
+            AlarmManager.RTC_WAKEUP,
             alarm.timeMillis,
+            pendingIntent(alarm.id),
         )
         true
     } catch (e: SecurityException) {

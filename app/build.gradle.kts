@@ -25,6 +25,10 @@ android {
         compose = true
     }
 
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.5.11"
+    }
+
     packaging {
         resources {
             excludes += "**/META-INF/**"
@@ -37,6 +41,7 @@ dependencies {
     implementation(libs.androidxLifecycleRuntimeKtx)
     implementation(libs.androidxLifecycleViewModelCompose)
     implementation(libs.androidxActivityCompose)
+    implementation(libs.androidxNavigationCompose)
     implementation(libs.androidxComposeBom)
     implementation(libs.androidxComposeUi)
     implementation(libs.androidxComposeUiGraphics)
@@ -46,5 +51,6 @@ dependencies {
     implementation(libs.androidxRoomKtx)
     kapt(libs.androidxRoomCompiler)
     implementation(libs.androidxWorkRuntimeKtx)
+    implementation(libs.material)
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
 }
