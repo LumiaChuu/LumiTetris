@@ -35,7 +35,7 @@ android {
 dependencies {
     implementation(libs.androidxCoreKtx)
     implementation(libs.androidxLifecycleRuntimeKtx)
-    implementation(libs.androidxLifecycleViewmodelCompose)
+    implementation(libs.androidxLifecycleViewModelCompose)
     implementation(libs.androidxActivityCompose)
     implementation(libs.androidxComposeBom)
     implementation(libs.androidxComposeUi)
